@@ -26,12 +26,12 @@ export default function Home() {
 
       const data = await useCase.execute();
       setAirports(data);
-      console.log("Fetched airports:", );
 
       const mapped = data.map((item): AirportCardProps => ({
-        name: item.airline?.name ?? "Unknown Airline",
-        city: item.arrival?.airport ?? "Unknown Airport",
-        iata: item.airline?.iata ?? "---",
+        id: item.id,
+        name: item.arrival?.airport ?? "Unknown Airport",
+        city: item.arrival?.timezone ?? "Unknown City",
+        iata: item.arrival?.iata ?? "---",
       }));
 
 
@@ -44,7 +44,7 @@ export default function Home() {
     }
 
     fetchData();
-  }, [reset, console.log(airports)]);
+  }, [reset]);
 
   // PAGINACION: calcular el total de paginas
   const totalPages = Math.max(1, Math.ceil(cards.length / itemsPerPage));
@@ -75,13 +75,13 @@ export default function Home() {
 
       {showSplash && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur">
-          <h1 className="text-9xl text-white splash-text">Skyconnect Explorer</h1>
+          <h1 className="text-9xl splash-text bg-clip-text text-transparent bg-linear-to-r from-[#006AFF] to-[#00F9FF]">Skyconnect Explorer</h1>
         </div>
       )}
 
       {!showSplash && (
         <div className="relative z-10 flex flex-col items-center py-5 w-full">
-          <h1 className="text-6xl md:text-8xl font-bold text-white drop-shadow-lg text-center">
+          <h1 className="text-6xl md:text-8xl font-bold drop-shadow-lg text-center bg-clip-text text-transparent bg-linear-to-r from-[#006AFF] to-[#00F9FF]">
             Skyconnect Explorer
           </h1>
 
@@ -95,7 +95,7 @@ export default function Home() {
             <button
               disabled={currentPage === 1}
               onClick={() => setPage(currentPage - 1)}
-              className="px-5 py-2 bg-white/10 text-white rounded-lg disabled:opacity-30"
+              className="px-5 py-2 bg-white/10 text-white rounded-lg disabled:opacity-30 cursor-pointer"
             >
               ← Anterior
             </button>
@@ -107,7 +107,7 @@ export default function Home() {
             <button
               disabled={currentPage === totalPages}
               onClick={() => setPage(currentPage + 1)}
-              className="px-5 py-2 bg-white/10 text-white rounded-lg disabled:opacity-30"
+              className="px-5 py-2 bg-white/10 text-white rounded-lg disabled:opacity-30 cursor-pointer"
             >
               Siguiente →
             </button>
