@@ -1,3 +1,5 @@
+import { createSlugFromFlight } from "@/src/util/hashSlug";
+
 export interface DepartureInfo {
   airport: string | null;
   timezone: string | null;
@@ -44,6 +46,7 @@ export interface FlightData {
 }
 
 export class Airport {
+  id: string;
 
   flight_date: string;
   flight_status: string;
@@ -61,5 +64,6 @@ export class Airport {
     this.airline = data.airline;
     this.flight = data.flight;
 
+    this.id = createSlugFromFlight(data);
   }
 }
