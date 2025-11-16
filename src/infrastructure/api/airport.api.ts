@@ -4,14 +4,14 @@ export const AirportAPI = {
   
 
   async getAll() {
-    const response = await apiClient.get("/flights");
+    const response = await apiClient.get("/airports");
     return response.data;
   },
 
   async getByIata(iata: string) {
-    const response = await apiClient.get("/flights", {
+    const response = await apiClient.get("/airports", {
       params: {
-        flight_iata: iata,
+        iata_code: iata,
       },
     });
     return response.data;

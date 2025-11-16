@@ -1,69 +1,53 @@
-import { createSlugFromFlight } from "@/src/util/hashSlug";
-
-export interface DepartureInfo {
-  airport: string | null;
+export interface AirportData {
+  id: string | null;
+  gmt: string | number | null;
+  airport_id: string | null;
+  iata_code: string | null;
+  city_iata_code: string | null;
+  icao_code: string | null;
+  country_iso2: string | null;
+  geoname_id: string | null;
+  latitude: string | number | null;
+  longitude: string | number | null;
+  airport_name: string | null;
+  country_name: string | null;
+  phone_number: string | null;
   timezone: string | null;
-  iata: string | null;
-  icao: string | null;
 }
 
-export interface ArrivalInfo {
-  airport: string | null;
-  timezone: string | null;
-  iata: string | null;
-  icao: string | null;
-}
-
-export interface AirlineInfo {
-  name: string | null;
-  iata: string | null;
-  icao: string | null;
-}
-
-export interface CodeSharedInfo {
-  airline_name: string | null;
-  airline_iata: string | null;
-  airline_icao: string | null;
-  flight_number: string | null;
-  flight_iata: string | null;
-  flight_icao: string | null;
-}
-
-export interface FlightInfo {
-  number: string | null;
-  iata: string | null;
-  icao: string | null;
-  codeshared: CodeSharedInfo | null;
-}
-
-export interface FlightData {
-  flight_date: string;
-  flight_status: string;
-  departure: DepartureInfo;
-  arrival: ArrivalInfo;
-  airline: AirlineInfo;
-  flight: FlightInfo;
-}
 
 export class Airport {
-  id: string;
+  id: string | null;
+  airportId: string | null;
+  iata: string | null;
+  cityIata: string | null;
+  icao: string | null;
+  countryIso2: string | null;
+  geonameId: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  name: string | null;
+  countryName: string | null;
+  phoneNumber: string | null;
+  timezone: string | null;
+  gmt: string | number | null;
 
-  flight_date: string;
-  flight_status: string;
+  constructor(data: AirportData) {
+      this.id = data.id;
+      this.airportId = data.airport_id;
+      this.iata = data.iata_code;
+      this.cityIata = data.city_iata_code;
+      this.icao = data.icao_code;
+      this.countryIso2 = data.country_iso2;
+      this.geonameId = data.geoname_id;
 
-  departure: DepartureInfo;
-  arrival: ArrivalInfo;
-  airline: AirlineInfo;
-  flight: FlightInfo;
+      this.latitude = data.latitude ? Number(data.latitude) : null;
+      this.longitude = data.longitude ? Number(data.longitude) : null;
 
-  constructor(data: FlightData) {
-    this.flight_date = data.flight_date;
-    this.flight_status = data.flight_status;
-    this.departure = data.departure;
-    this.arrival = data.arrival;
-    this.airline = data.airline;
-    this.flight = data.flight;
-
-    this.id = createSlugFromFlight(data);
+      this.name = data.airport_name;
+      this.countryName = data.country_name;
+      this.phoneNumber = data.phone_number;
+      this.timezone = data.timezone;
+      this.gmt = data.gmt;
   }
 }

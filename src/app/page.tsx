@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { AirportRepositoryImpl } from "../infrastructure/repositories/AirportRepositoryImpl";
 import { GetAllAirportsUseCase } from "../application/useCases/GetAllAirportsUseCase";
 import { Airport } from "../domain/entities/Airport";
-import { AirportCardProps } from "../components/AirportCard";
-import AirportList from "../components/AirportList";
-import SearchBar from "../components/SearchBar";
+import { AirportCardProps } from "../components/home/AirportCard";
+import AirportList from "../components/home/AirportList";
+import SearchBar from "../components/home/SearchBar";
 import { useAirportPagination } from "../store/useAirportPagination";
 
 export default function Home() {
@@ -27,11 +27,11 @@ export default function Home() {
       const data = await useCase.execute();
       setAirports(data);
 
-      const mapped = data.map((item): AirportCardProps => ({
-        id: item.id,
-        name: item.arrival?.airport ?? "Unknown Airport",
-        city: item.arrival?.timezone ?? "Unknown City",
-        iata: item.arrival?.iata ?? "---",
+      const mapped = data.map((item: Airport): AirportCardProps => ({
+        id: item.id ?? "N/A",
+        name: item.name ?? "Unknown Airport",
+        timezone: item.timezone ?? "Unknown Timezone",
+        country: item.countryIso2 ?? "--",
       }));
 
 
