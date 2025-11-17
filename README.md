@@ -28,7 +28,8 @@ Flujo general:
     → INFRASTRUCTURE REPOSITORY IMPLEMENTATION → UI
 
 El diagrama utilizado como referencia se encuentra en el archivo
-`clean-architecture.png`.
+
+[Arquitectura](./public/Architecture.png)
 
 ## API utilizada
 
@@ -64,6 +65,8 @@ El archivo `.env` debe contener la siguiente variable:
     NEXT_PUBLIC_API_TOKEN=bfd90ad6b35141c5c0578b9b9e9df2d9
 
 Puede copiarse directamente desde `.env.example`.
+
+En caso de fallar se debe de actualizar desde la pagina oficial https://aviationstack.com/
 
 ## Instalación y ejecución
 
