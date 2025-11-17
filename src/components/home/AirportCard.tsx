@@ -2,16 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 export interface AirportCardProps {
-  id: string;
+  iata: string;
   name: string;        
   timezone: string;          
   country: string;     
 }
 
 
-export default function AirportCard({ id, name, timezone, country }: AirportCardProps) {
+export default function AirportCard({ iata, name, timezone, country }: AirportCardProps) {
   return (
-    <Link href={`/airports/${id}`} className="block w-full">
+    <Link href={`/airports/${iata}`} className="block w-full">
       <div className="relative overflow-hidden rounded-xl border border-white/20 backdrop-blur-md p-5 flex items-center justify-between w-full cursor-pointer hover:scale-[1.02] transition">
         
         <Image
